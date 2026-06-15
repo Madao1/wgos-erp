@@ -1,0 +1,37 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: wgos-db
+    restart: always
+    environment:
+      POSTGRES_USER: wgos
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-wgos@2026}
+      POSTGRES_DB: wgos_erp
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wgos"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: .
+    container_name: wgos-api
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/wgos_erp
+      SPRING_DATASOURCE_USERNAME: wgos
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-wgos@2026}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

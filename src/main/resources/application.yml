@@ -1,0 +1,24 @@
+spring.application.name=wgos-erp
+
+# PostgreSQL
+spring.datasource.url=jdbc:postgresql://localhost:5432/wgos_erp
+spring.datasource.username=wgos
+spring.datasource.password=${DB_PASSWORD:wgos@2026}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# MyBatis Plus
+mybatis-plus.mapper-locations=classpath*:mapper/*.xml
+mybatis-plus.type-aliases-package=com.wgos.erp.**.domain.model
+mybatis-plus.configuration.map-underscore-to-camel-case=true
+mybatis-plus.configuration.log-impl=org.apache.ibatis.logging.stdout.StdOutImpl
+
+# JWT
+sa-token.token-name=Authorization
+sa-token.timeout=86400
+sa-token.is-concurrent=true
+sa-token.is-share=false
+sa-token.is-login=true
+
+# Server
+server.port=8080
+server.servlet.context-path=/api/v1
